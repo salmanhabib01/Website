@@ -1,907 +1,195 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>Salman Bin Habib</title>
-<style>
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-</style>
-
-
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-html/quarto.js"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<!-- Google Fonts -->
-
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet">
-
-
-
-<!-- Metadata for SEO -->
-
-<meta name="author" content="Salman Bin Habib">
-
-<meta name="description" content="Portfolio and research site of Salman Bin Habib showcasing expertise in nonprofit research, blockchain policy, and public administration.">
-
-<meta name="keywords" content="Salman Bin Habib, nonprofit research, blockchain policy, public administration, data visualization, public affairs">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-
-
-<!-- Favicon -->
-
-<link rel="icon" href="images/favicon.ico" type="image/x-icon">
-
-
-
-<!-- Link to External Stylesheet -->
-
-<link rel="stylesheet" href="styles.css">
-
-
-
-<!-- Custom JavaScript for Slideshow -->
-
-<script>
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  const slides = document.querySelectorAll('.slideshow-image');
-
-  const captions = document.querySelectorAll('.slideshow-caption');
-
-  const prevBtn = document.querySelector('.prev-btn');
-
-  const nextBtn = document.querySelector('.next-btn');
-
-  const modal = document.querySelector('.modal');
-
-  const modalImg = document.querySelector('.modal-content');
-
-  const modalCaption = document.querySelector('.modal-caption');
-
-  const closeModal = document.querySelector('.close');
-
-  let autoSlideInterval;
-
-
-
-  let currentIndex = 0;
-
-
-
-  // Update slide visibility and caption
-
-  function updateSlidePosition() {
-
-    slides.forEach((slide, index) => {
-
-      slide.classList.toggle('active', index === currentIndex);
-
-      slide.style.display = index === currentIndex ? 'block' : 'none';
-
-    });
-
-
-
-    if (captions.length > 0) {
-
-      const currentCaption = slides[currentIndex]?.dataset.caption || '';
-
-      const captionElement = document.querySelector('.slideshow-caption');
-
-      if (captionElement) captionElement.textContent = currentCaption;
-
-    }
-
-  }
-
-
-
-  // Go to the next slide
-
-  function goToNextSlide() {
-
-    currentIndex = (currentIndex + 1) % slides.length;
-
-    updateSlidePosition();
-
-  }
-
-
-
-  // Go to the previous slide
-
-  prevBtn.addEventListener('click', () => {
-
-    currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
-
-    updateSlidePosition();
-
-    resetAutoSlide();
-
-  });
-
-
-
-  nextBtn.addEventListener('click', () => {
-
-    goToNextSlide();
-
-    resetAutoSlide();
-
-  });
-
-
-
-  // Auto-slide functionality
-
-  function startAutoSlide() {
-
-    autoSlideInterval = setInterval(goToNextSlide, 3000); // Auto-slide every 3 seconds
-
-  }
-
-
-
-  function resetAutoSlide() {
-
-    clearInterval(autoSlideInterval);
-
-    startAutoSlide();
-
-  }
-
-
-
-  // Modal handling
-
-  slides.forEach((slide, index) => {
-
-    slide.addEventListener('click', () => {
-
-      modal.style.display = 'block';
-
-      modalImg.src = slide.src;
-
-      modalCaption.textContent = slide.dataset.caption || '';
-
-    });
-
-  });
-
-
-
-  closeModal.addEventListener('click', () => {
-
-    modal.style.display = 'none';
-
-  });
-
-
-
-  window.addEventListener('click', (event) => {
-
-    if (event.target === modal) {
-
-      modal.style.display = 'none';
-
-    }
-
-  });
-
-
-
-  window.addEventListener('keydown', (event) => {
-
-    if (event.key === 'Escape') {
-
-      modal.style.display = 'none';
-
-    }
-
-  });
-
-
-
-  // Initialize slideshow and auto-slide
-
-  updateSlidePosition();
-
-  startAutoSlide();
-
-});
-
-</script>
-
-
-
-<!-- Modal Structure for Enlarged Images -->
-
-</head><body class="nav-fixed"><div class="modal">
-
-  <span class="close">×</span>
-
-  <img class="modal-content" alt="Enlarged image">
-
-  <div class="modal-caption"></div>
-
+<!doctype html><html lang="en" data-theme="light" data-identity="txst"><head><script defer src="/research-display.js?v=public2"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://www.salmanbinhabib.org/"><title>Salman Bin Habib | Nonprofit Finance and Public Affairs</title><link rel="stylesheet" href="/design-f6037f38d072.css"><script src="content.js?v=public2" defer></script><script src="home.js?v=e554cfe3997e" defer></script><script src="welcome.js?v=8d993d2b1c73" defer></script><script src="privacy.js?v=20" defer></script><script src="mobile-nav.js?v=bc49df823b15" defer></script><script defer src="portfolio.js?v=52041b307978"></script><script defer src="writing.js?v=public2"></script><script defer src="travels-data.js?v=public2"></script><script defer src="folio.js?v=b9a79d0a021e"></script><script defer src="models.js?v=994c9a9bcec2"></script><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/header.css?v=20-16f4ba8b9559"><meta name="google-adsense-account" content="ca-pub-8294627858320326"><meta name="google-site-verification" content="0IZBO0ZZgyHsXVHX827iT52OsJGIHs55N7iBKBJNMgw"><meta name="description" content="Salman Bin Habib is a PhD candidate in Public Affairs at UT Dallas studying how charities fund programs and cities pay for public services."><meta name="author" content="Salman Bin Habib"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Salman Bin Habib | Nonprofit Finance and Public Affairs"><meta property="og:description" content="Salman Bin Habib is a PhD candidate in Public Affairs at UT Dallas studying how charities fund programs and cities pay for public services."><meta property="og:url" content="https://www.salmanbinhabib.org/"><meta property="og:type" content="website"><meta property="og:site_name" content="Salman Bin Habib"><meta property="og:image" content="https://www.salmanbinhabib.org/assets/home/talk.webp"><meta property="og:image:alt" content="Salman Bin Habib presenting at ASPA"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.salmanbinhabib.org/#website","name":"Salman Bin Habib","url":"https://www.salmanbinhabib.org/","author":{"@id":"https://www.salmanbinhabib.org/#salman"}},{"@type":"Person","@id":"https://www.salmanbinhabib.org/#salman","name":"Salman Bin Habib","url":"https://www.salmanbinhabib.org/","image":"https://www.salmanbinhabib.org/assets/home/studio.webp","jobTitle":"PhD candidate in Public Affairs","affiliation":{"@type":"CollegeOrUniversity","name":"The University of Texas at Dallas"},"sameAs":["https://orcid.org/0009-0002-6777-8688","https://scholar.google.com/citations?user=05rlW9EAAAAJ","https://www.linkedin.com/in/salmanbinhabib/"],"knowsAbout":["Nonprofit finance","Public budgeting","Public management"]},{"@type":"WebPage","@id":"https://www.salmanbinhabib.org/#page","url":"https://www.salmanbinhabib.org/","name":"Salman Bin Habib | Nonprofit Finance and Public Affairs","description":"Salman Bin Habib is a PhD candidate in Public Affairs at UT Dallas studying how charities fund programs and cities pay for public services.","inLanguage":"en","isPartOf":{"@id":"https://www.salmanbinhabib.org/#website"},"author":{"@id":"https://www.salmanbinhabib.org/#salman"}}]}</script><link rel="stylesheet" href="/papers.css?v=public2"></head><body class="home-page"><a class="skip" href="#main">Skip to content</a><header class="p-header"><div class="p-frame"><a class="p-brand" href="/" aria-label="Salman Bin Habib homepage">Salman Bin Habib</a><nav class="p-nav" aria-label="Primary navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="service.html">Service</a><a href="/civic-intelligence-lab">Civic Intelligence Lab</a><a href="contact.html">Contact</a></nav><details class="p-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="service.html">Service</a><a href="/civic-intelligence-lab">Civic Intelligence Lab</a><a href="contact.html">Contact</a></nav></details><button id="theme-toggle" class="p-theme" aria-label="Switch to dark mode"><i aria-hidden="true"></i><span>Dark mode</span></button></div></header><main id="main">
+
+<section class="folio-hero home-rotation" aria-labelledby="lead-question" data-kind="conference" data-photo="talk">
+<div class="folio-landscape"><img alt="Salman Bin Habib presenting his research on Texas property taxes at ASPA" src="assets/home/talk.webp" srcset="assets/home/talk-sm.webp 960w, assets/home/talk.webp 1920w" sizes="(max-width: 900px) 100vw, 56vw" width="1920" height="1469" fetchpriority="high">
+  <button class="hero-playback" type="button" hidden aria-label="Pause homepage photos">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+      <path class="pause-symbol" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+      <path class="play-symbol" d="M5 2.8 17 10 5 17.2z"/>
+    </svg>
+  </button>
 </div>
-
-
-
-<!-- Script for Automating External Links -->
-
 <script>
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  const links = document.querySelectorAll('a[href]');
-
-
-
-  links.forEach(link => {
-
-    try {
-
-      const isExternal = link.hostname && link.hostname !== window.location.hostname;
-
-
-
-      if (isExternal) {
-
-        link.setAttribute('target', '_blank');
-
-        link.setAttribute('rel', 'noopener noreferrer');
-
-      }
-
-    } catch (error) {
-
-      console.error('Error processing link:', link, error);
-
+(() => {
+  const params=new URLSearchParams(location.search);
+  const initial=params.get('photo');
+  const hero=document.querySelector('.folio-hero'), img=hero.querySelector('img');
+  const photos=new Map([
+    ['city', ['assets/salman-city.webp', 1536, 2048, 'Salman in a suit on a city sidewalk with a bus in the background', 'I', 'City']],
+    ['studio', ['assets/home/studio.webp', 1920, 1280, 'Studio portrait of Salman Bin Habib in a navy suit and striped tie']]
+  ]);
+  // Keep the outgoing photo fully visible behind the incoming one during the fade.
+  const interval=10000;
+  const toggle=hero.querySelector('.hero-playback');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let inSight=true, paused=motion.matches, timer, current, available;
+  function addFrame(key) {
+    const [src,width,height,alt]=photos.get(key);
+    const frame=new Image(width,height);
+    frame.dataset.frame=key;
+    frame.alt=alt;
+    frame.decoding='async';frame.fetchPriority=key===initial?'high':'low';
+    frame.setAttribute('aria-hidden','true');
+    if(key==='studio') {
+      frame.sizes=img.sizes;
+      frame.srcset=src.replace('.webp','-sm.webp')+' 960w, '+src+' '+width+'w';
     }
-
+    frame.src=src;
+    img.after(frame);
+    return frame;
+  }
+  function ready(frame) {
+    if(frame.complete)return Promise.resolve(frame.naturalWidth>0);
+    return new Promise(resolve=>{
+      frame.addEventListener('load',()=>resolve(true),{once:true});
+      frame.addEventListener('error',()=>resolve(false),{once:true});
+    });
+  }
+  function display(next) {
+    for(const frame of frames) {
+      frame.dataset.layer=frame===next?'current':frame===current?'previous':'hidden';
+      frame.setAttribute('aria-hidden',String(frame!==next));
+    }
+    current=next;
+    hero.dataset.photo=next.dataset.frame;
+  }
+  function schedule() {
+    clearInterval(timer);
+    toggle.dataset.paused=String(paused);
+    toggle.title=paused?'Play homepage photos':'Pause homepage photos';
+    toggle.setAttribute('aria-label',toggle.title);
+    if(inSight && !paused && !document.hidden) {
+      timer=setInterval(()=>display(available[(available.indexOf(current)+1)%available.length]),interval);
+    }
+  }
+  img.dataset.frame='talk';
+  const frames=[img,addFrame('city'),addFrame('studio')];
+  Promise.all(frames.map(ready)).then(loaded=>{
+    available=frames.filter((_,index)=>loaded[index]);
+    if(!available.length)return;
+    display(available.find(frame=>frame.dataset.frame===initial)||available[0]);
+    if(available.length===1)return;
+    toggle.hidden=false;
+    toggle.addEventListener('click',()=>{paused=!paused;schedule()});
+    motion.addEventListener('change',()=>{if(motion.matches){paused=true;schedule()}});
+    document.addEventListener('visibilitychange',schedule);
+    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inSight=entry.isIntersecting;schedule()}).observe(hero);
+    schedule();
   });
-
-});
-
+})();
 </script>
-
-
-
-<link rel="stylesheet" href="styles.css">
-
-
-
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Salman Bin Habib</span>
-    </a>
+<div class="folio-span hero-inside"><div class="hero-text">
+<h1 id="lead-question">How do we pay for <em>public services?</em></h1>
+<p class="lead-bio">I’m a PhD candidate in Public Affairs at The University of Texas at Dallas. I grew up in Bangladesh and now live in Dallas, where I study how charities fund their programs and cities pay for public services.</p>
+<div class="hero-links"><a class="lead-action" href="research.html">My research</a><a href="about.html">About me</a><a href="/Salman-Habib-CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<a class="committee-entry" href="hiring.html">For hiring committees</a>
+</div></div></section>
+<section class="folio-span themes" id="home-agenda" aria-label="Research themes"><article class="theme-story">
+<div aria-hidden="true" class="theme-art theme-art-0">
+<svg viewBox="0 0 500 250" aria-hidden="true"><path d="M175 163 317 191 405 139M318 191l-6 59M181 170l8 24m11-9 101 21m-95-10 86 19"/><path d="M190 162Q197 132 209 136T232 147Q232 125 245 120Q245 100 269 112Q278 92 295 114L314 107Q335 92 349 121Q379 115 389 145"/><path d="M160 141C120 153 55 153 38 200m11-8-12 9-3-15M375 114q-67-76-120-49m7-10-10 11 14 4"/></svg></div>
+<h2 class="folio-tag">Nonprofit finance</h2><h3><a class="theme-main-link" href="research.html#study-fees">What makes a charity financially vulnerable?</a></h3>
+<p>How fees, donations and business income support a charity’s programs.</p><div class="theme-reads"><a href="research.html#study-fees">Revenue mix and financial vulnerability</a><a href="research.html#study-business">Business activity and growth</a></div></article>
+<article class="theme-story">
+<div aria-hidden="true" class="theme-art theme-art-1">
+<svg viewBox="0 0 500 250" aria-hidden="true"><path d="m-5 229 171-60 67 21-166 65M174 166l92-31 64 16-89 36m9 8 95-37 106 30-103 48Zm-66-16-88 33m16-25 60 21m-14-37 55 20m102-23 95 34m-117-21 98 36"/><path d="m201 106 73-38 16 4V44l11-1 4 28 13 2V31l12-25 10 16 2 44h15l1-19 12-1 2 23 11 1 1-21a7 7 0 1 1 5 0l1 24 35 6 7-12h17v12l54 15"/></svg></div>
+<h2 class="folio-tag">Public finance</h2><h3><a class="theme-main-link" href="research.html#study-texas">How do cities pay for public services?</a></h3>
+<p>How changes in property values and tax rates shape municipal revenue.</p><div class="theme-reads"><a href="research.html#study-texas">Texas property tax limits</a><a href="research.html#study-texas?example=levy">Try the levy calculator</a></div></article>
+<article class="theme-story">
+<div aria-hidden="true" class="theme-art theme-art-2">
+<svg viewBox="0 0 500 250" aria-hidden="true"><path d="M170 199 290 184 383 213 257 247 170 199Zm56 24 91-21m-74 29 94-23m-69 25 84-21"/><path d="M196 164 214 205l-1 10-10-6-15-35m45 3c41-47 29-116-9-121h-69m14-9-15 9 15 9"/><path d="M105 47h30v31h-30zM111 60l7 8 22-26"/></svg></div>
+<h2 class="folio-tag">Public management</h2><h3><a class="theme-main-link" href="research.html#study-counter">How do people experience government?</a></h3>
+<p>How written instructions and fees affect an encounter with a public office.</p><div class="theme-reads"><a href="research.html#study-counter">Disputing a fee</a><a href="research.html#study-daca">DACA and administrative burden</a></div></article></section>
+<section class="current-work" aria-labelledby="current-title"><div class="folio-span current-inner">
+<div><p class="folio-tag">Current research</p><h2 id="current-title">How charities finance their work</h2><p>In my dissertation, I use U.S. tax filings to study how charities raise money and whether they can maintain or expand their programs. One paper examines reliance on service fees and donations. Another follows spending growth among charities with unrelated business income.</p>
+<div class="theme-reads"><a href="/papers/revenue-reliance-vulnerability.html">Financial vulnerability</a><a href="/papers/unrelated-business-growth.html">Financial growth</a><a href="agenda.html#connections">Research agenda</a></div></div>
+<div data-example="fees"></div></div></section>
+<section id="research" class="home-research section-width" aria-labelledby="featured-title">
+  <div class="feature-heading"><p class="eyebrow">Featured study</p>
+    <div class="featured-controls"><select id="feature-select" aria-label="Choose a study"></select><button id="home-next-study" type="button" aria-label="Next featured study" title="Next featured study"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-portfolio" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Portfolio</span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-portfolio">    
-        <li>
-    <a class="dropdown-item" href="./resume.html">
- <span class="dropdown-text">Resume</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./gallery.html">
- <span class="dropdown-text">Gallery</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" href="./contact.html"> 
-<span class="menu-text">Contact</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-</div>
-      </div> <!-- /container-fluid -->
+  <div id="home-feature" class="home-feature">
+    <div class="home-feature-copy">
+      <h2 id="featured-title"></h2><p id="featured-question"></p>
+      <a class="button primary" id="featured-link" href="research.html#studies">Explore the study</a>
+    </div>
+    <div class="feature-chart" role="group" aria-labelledby="measure-title">
+      <h3 id="measure-title"></h3>
+      <div class="feature-rows" role="group" aria-label="Select a measure to see the details">
+        <button type="button" data-home-choice="0" aria-pressed="true">
+          <span class="measure-label"></span><strong></strong>
+          <span class="measure-track" aria-hidden="true"><span></span></span>
+        </button>
+        <button type="button" data-home-choice="1" aria-pressed="false">
+          <span class="measure-label"></span><strong></strong>
+          <span class="measure-track" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+      <label class="feature-year" hidden>Year<input type="range" min="2016" max="2024" value="2024" aria-label="Year of comparison"><output>2024</output></label>
+      <p class="feature-result" aria-live="polite" aria-atomic="true"></p>
+      <p id="featured-version" class="study-version"></p><div class="feature-source"><span></span><a id="featured-source" href="research.html#studies">Sources and definitions</a></div>
+    </div>
+  </div>
+</section>
+<section class="folio-span life-roles" aria-labelledby="role-head"><h2 id="role-head">On campus and beyond</h2><div><a href="research.html"><figure><img src="assets/life/arnova-lecture-room.webp" srcset="assets/life/arnova-lecture-room-small.webp 1x, assets/life/arnova-lecture-room.webp 2x" decoding="async" alt="Five panelists wearing conference badges stand in a row in front of a projection screen." loading="lazy" style="object-position:50% 40%"></figure><h3>Research</h3><p>Nonprofit finance, public budgeting and management</p></a>
+<a href="teaching.html"><figure><img src="assets/life/may-classroom.webp" srcset="assets/life/may-classroom-small.webp 1x, assets/life/may-classroom.webp 2x" decoding="async" alt="Salman Bin Habib stands with six students in front of the projection screen at the end of class." loading="lazy" style="object-position:50% 59%"></figure><h3>Teaching</h3><p>Public management, research methods and mentoring</p></a>
+<a href="service.html"><figure><img src="assets/life/aspa-rehearsal.webp" srcset="assets/life/aspa-rehearsal-small.webp 1x, assets/life/aspa-rehearsal.webp 2x" decoding="async" alt="Doctoral students sit in rows at classroom desks. Laptops, notebooks and water bottles sit in front of them." loading="lazy" style="object-position:50% 52%"></figure><h3>Service</h3><p>Doctoral colloquia and professional service</p></a>
+<a href="travels.html"><figure><img src="assets/life/arnova-november-group.webp" srcset="assets/life/arnova-november-group-small.webp 1x, assets/life/arnova-november-group.webp 2x" decoding="async" alt="Three conference attendees stand shoulder to shoulder beside the projection screen, their name badges visible." loading="lazy" style="object-position:50% 0%"></figure><h3>Conferences</h3><p>Conference presentations and conversations with colleagues</p></a>
+<a href="texas-state.html"><figure><img src="assets/texas-state-mccoy-commencement.webp" alt="Salman Bin Habib stands in graduation regalia beside a maroon and gold sign marking McCoy College’s 50th anniversary." loading="lazy" style="object-position:50% 41%"></figure><h3>Texas State</h3><p>Student surveys and consumer research at Texas State</p></a>
+<a href="about.html#photo-journal"><figure><img src="assets/life/central-texas-boat.webp" srcset="assets/life/central-texas-boat-small.webp 1x, assets/life/central-texas-boat.webp 2x" decoding="async" alt="Salman takes a selfie from the front of a boat. Friends in life jackets wave under a blue canopy, with the boat’s wake behind them." loading="lazy" style="object-position:50% 40%"></figure><h3>Photo journal</h3><p>Travel, family and friends beyond campus</p></a></div></section>
+<section class="teaching-voices" data-feedback aria-label="Selected teaching feedback">
+<div class="folio-span"><div class="band-head"><h2 class="folio-tag">Teaching feedback</h2><div class="folio-controls" role="group" aria-label="teaching comment controls"><button type="button" data-prev aria-label="Previous teaching comment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span data-position></span><button type="button" data-next aria-label="Next teaching comment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" data-play aria-label="Pause teaching comment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button></div></div>
+<div data-slide></div><a href="teaching.html#courses">Courses and evaluations</a></div></section>
+<div class="folio-span work-pair">
+<section id="recent-work"><h2>Recent work</h2><div data-recent></div></section>
+<section class="featured-pubs compact-pubs" data-publications aria-label="Featured publications"><div class="band-head"><h2>Featured publications</h2><div class="folio-controls" role="group" aria-label="publication controls"><button type="button" data-prev aria-label="Previous publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span data-position></span><button type="button" data-next aria-label="Next publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div data-slide aria-live="polite"></div></section>
+</div></main>
+<footer class="site-footer" id="contact">
+  <div class="site-footer-inner">
+    <div class="site-footer-identity">
+      <a class="site-footer-name" href="/">Salman Bin Habib</a>
+      <p>PhD candidate in Public Affairs<br>The University of Texas at Dallas</p>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=salmanhabib01%40gmail.com&amp;cc=salman.habib%40utdallas.edu" target="_blank" rel="noopener noreferrer" title="Compose an email in Gmail with a copy to UT Dallas">salman.habib@utdallas.edu</a>
+    </div>
+    <nav aria-label="Portfolio">
+      <h2>Portfolio</h2>
+      <a href="about.html">About</a>
+      <a href="travels.html">Conference travels</a>
+      <a href="materials.html">Materials</a>
+      <a href="agenda.html">Research agenda</a>
+      <a href="/civic-intelligence-lab">Civic Intelligence Lab</a>
+      <a href="texas-state.html">Texas State projects</a>
     </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#about-me" id="toc-about-me" class="nav-link active" data-scroll-target="#about-me">About Me</a></li>
-  <li><a href="#photo-reel" id="toc-photo-reel" class="nav-link" data-scroll-target="#photo-reel">Photo Reel</a></li>
-  <li><a href="#key-highlights" id="toc-key-highlights" class="nav-link" data-scroll-target="#key-highlights">Key Highlights</a></li>
-  <li><a href="#research-projects" id="toc-research-projects" class="nav-link" data-scroll-target="#research-projects">Research &amp; Projects</a></li>
-  <li><a href="#skills-and-tools" id="toc-skills-and-tools" class="nav-link" data-scroll-target="#skills-and-tools">Skills and Tools</a></li>
-  <li><a href="#connect-with-me" id="toc-connect-with-me" class="nav-link" data-scroll-target="#connect-with-me">Connect with Me</a></li>
-  </ul>
-</nav>
+    <nav aria-label="Academic profiles and CV">
+      <h2>Academic profiles</h2>
+      <a href="/Salman-Habib-CV.pdf" target="_blank" rel="noopener" title="Open PDF in a new tab">Download CV</a>
+      <a href="https://scholar.google.com/citations?user=05rlW9EAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0002-6777-8688" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.linkedin.com/in/salmanbinhabib/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://epps.utdallas.edu/phd-students/salman-bin-habib/" target="_blank" rel="noopener">UT Dallas profile</a>
+    </nav>
+    <nav aria-label="Contact Salman">
+      <h2>Contact</h2>
+      <a href="contact.html">Contact me</a>
+      <a href="contact.html?topic=research">Research collaboration</a>
+      <a href="contact.html?topic=teaching">Guest teaching</a>
+      <a href="hiring.html">For hiring committees</a>
+    </nav>
+    <div class="site-footer-bottom">
+      <p>&copy; 2026 Salman Bin Habib</p>
+      <div class="visitor-tools"><button type="button" data-open-welcome>Visitor menu</button>
+      <button type="button" data-open-privacy>Privacy &amp; preferences</button></div>
     </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-
-
-<div class="home-title">
-<p>Welcome to Habib’s website</p>
-</div>
-<p><img src="images/Salman_Habib.jpg" class="intro-img img-fluid"></p>
-<p>Hi, I’m Salman Bin Habib, a second-year Ph.D.&nbsp;student in <em>Public Affairs</em> at the <em>University of Texas at Dallas</em>. My academic journey is deeply rooted in a passion for advancing the <strong>financial health</strong>, <strong>fundraising efficiency</strong>, and <strong>policy frameworks</strong> of nonprofit organizations and local government. By integrating rigorous research with practical applications, I aim to bridge the gap between theory and real-world challenges, driving meaningful improvements in nonprofit performance and community impact.</p>
-<p>My perspective is shaped not only by academic pursuits but also by professional experience in <strong>sales and marketing</strong> within the private sector. This background has given me a unique lens to analyze organizational efficiency, resource optimization, and strategic communication—skills I now apply to nonprofit research and policy design. I believe that insights from the private sector can inspire innovative approaches to fundraising, stakeholder engagement, and financial sustainability in the nonprofit world.</p>
-<p>Additionally, my research explores cutting-edge areas like <strong>blockchain policy</strong>, emphasizing its potential to revolutionize transparency and trust within the nonprofit sector. My mission is to empower organizations to thrive financially while maximizing their cultural and social contributions.</p>
-<p>Let’s connect and make an impact together!</p>
-<hr>
-<section id="about-me" class="level2">
-<h2 class="anchored" data-anchor-id="about-me">About Me</h2>
-<p>I’m a proud <strong>Bengali</strong> from Dhaka, the bustling capital of Bangladesh—a small but densely populated country, with over 200 million people (more than Russia, Australia, and Canada combined!). As an only child, I’ve been both spoiled and showered with unconditional love by my amazing parents, who are my biggest cheerleaders and the foundation of everything I’ve accomplished. In 2023, I married the love of my life, <strong>Nabila Parijat</strong>, who also happens to be a fellow Ph.D.&nbsp;student in Public Affairs at UTD! I’m a big foodie and can never say no to fried chicken, whether it’s from Church’s, Dave’s, Jollibee, or Korean spots. When I’m not working, you’ll probably find me rewatching FRIENDS, diving into Korean movies, or enjoying long drives across the beautiful Texas. I also spend way too much time laughing at Conan O’Brien’s skits with Jordan Schlansky on YouTube. Can life BE any better than this?</p>
-<hr>
-</section>
-<section id="photo-reel" class="level2">
-<h2 class="anchored" data-anchor-id="photo-reel">Photo Reel</h2>
-<section id="photo-reel" class="level2">
-<div class="photo-slideshow" style="max-width: 100%; margin: auto;" {="html}">
-    <button class="prev-btn" style="font-size: 18px;">❮</button>
-    <div class="slideshow-container">
-      <img src="images/Salman and Nabila Wedding.jpg" alt="Salman and Nabila Wedding" class="slideshow-image active" data-caption="A photo of my wedding night with my wife Nabila Parijat">
-      <img src="images/Salmans Graduation Texas State University.jpg" alt="Salman's Graduation" class="slideshow-image" data-caption="The day I graduated with my Masters degree from Texas State University">
-      <img src="images/Salman with Carlton.jpg" alt="Salman with Carlton" class="slideshow-image" data-caption="My first friend and a brother after coming to the US, Dr. Carlton Fong">
-      <img src="images/Salman with Parents on Wedding.jpg" alt="Salman with Parents on Wedding" class="slideshow-image" data-caption="My lovely parents on my wedding day">
-      <img src="images/Salman Friends Set.jpg" alt="Salman Friends Set" class="slideshow-image" data-caption="The Friends Experience! Ticking off the bucket list">
-    </div>
-    <div class="slideshow-caption" style="padding: 10px; font-size: 1rem; color: #333;"></div>
-    <button class="next-btn" style="font-size: 18px;">❯</button>
   </div>
-</section>
-<!-- Modal for Enlarged Images -->
-<div class="modal">
-<p><span class="close">×</span> <img alt="Enlarged image" class="modal-content"></p>
-<div class="modal-caption">
-
-</div>
-</div>
-<hr>
-</section>
-<section id="key-highlights" class="level2">
-<h2 class="anchored" data-anchor-id="key-highlights">Key Highlights</h2>
-<ul>
-<li><strong>Education</strong>: PhD in Public and Nonprofit Management (GPA: 4.0/4.0), MS in Marketing Research &amp; Analysis, and BBA in Marketing.</li>
-<li><strong>Research</strong>: Contributions to topics like <strong>homelessness migration</strong>, <strong>blockchain policy</strong>, and <strong>charity culture and community ratings</strong>.</li>
-<li><strong>Skills</strong>: Regression analysis, sentiment analysis, data visualization, and policy evaluation.</li>
-</ul>
-<p><a href="./resume.html">Learn more about my work →</a></p>
-<hr>
-</section>
-<section id="research-projects" class="level2">
-<h2 class="anchored" data-anchor-id="research-projects">Research &amp; Projects</h2>
-<p><em>Here are some of the areas I am actively working on:</em></p>
-<ul>
-<li><strong>Nonprofit Financial Health</strong>: Investigating how financial health influences nonprofit performance and community impact.</li>
-<li><strong>Blockchain and Public Policy</strong>: Understanding the implications of blockchain technology on state-level laws and nonprofit operations.</li>
-<li><strong>Homelessness Migration</strong>: Analyzing migration patterns in Texas and their effects on public service delivery.</li>
-</ul>
-<hr>
-</section>
-<section id="skills-and-tools" class="level2">
-<h2 class="anchored" data-anchor-id="skills-and-tools">Skills and Tools</h2>
-<ul>
-<li><strong>Programming Languages</strong>: Python, R, STATA, SPSS</li>
-<li><strong>Data Analysis</strong>: Regression, K-means Clustering, Factor Analysis, Sentiment Analysis</li>
-<li><strong>Visualization Tools</strong>: Power BI, Tableau, Excel</li>
-</ul>
-<hr>
-</section>
-<section id="connect-with-me" class="level2">
-<h2 class="anchored" data-anchor-id="connect-with-me">Connect with Me</h2>
-<p>I am always open to collaborations, discussions, and opportunities to share knowledge. Feel free to reach out!</p>
-<ul>
-<li><strong>Email</strong>: <a href="mailto:salman.habib@utdallas.edu">Salman.Habib@UTDallas.edu</a></li>
-<li><strong>GitHub</strong>: <a href="https://github.com/salmanhabib01">github.com/salmanhabib01</a></li>
-<li><strong>LinkedIn</strong>: <a href="https://linkedin.com/in/salmanbinhabib">linkedin.com/in/salmanbinhabib</a></li>
-</ul>
-<hr>
-<p>Thank you for visiting my website! Stay tuned for updates and new projects.</p>
-
-
-</section>
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
-      }
-    }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
-    });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-    }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
-      }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
-          }
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
-        }
-        return container.innerHTML
-      } else {
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
-      }
-    }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
-          }
-        } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
-            if (note !== null) {
-              const html = processXRef(id, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
-      });
-    }
-  }
-});
-</script>
-</div> <!-- /content -->
-
-
-
-
+</footer><dialog id="welcome" class="welcome-dialog" aria-labelledby="welcome-title">
+  <div class="welcome-heading"><h2 id="welcome-title">What brings you here?</h2><button type="button" class="welcome-close" data-close-welcome aria-label="Close welcome">Close</button></div>
+  <div class="welcome-choices">
+    <button type="button" data-audience="student">Student</button>
+    <button type="button" data-audience="committee">Hiring committee</button>
+    <button type="button" data-audience="researcher">Researcher</button>
+    <button type="button" data-audience="collaborator">Potential collaborator</button>
+  </div>
+  <button type="button" class="welcome-explore" data-close-welcome>Just exploring</button>
+</dialog>
+<dialog id="study-modal" class="study-modal" aria-label="Research study"><div class="study-modal-bar"><span>Research studies</span><button id="study-modal-close">Close study</button></div><div id="study-modal-content"></div></dialog>
+<dialog id="source-drawer" aria-labelledby="drawer-title"><div class="drawer-top"><p class="eyebrow">Data and research notes</p><button id="drawer-close" class="icon-button" aria-label="Close evidence drawer">Close</button></div><div id="drawer-content"></div></dialog>
 </body></html>
