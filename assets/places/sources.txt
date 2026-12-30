@@ -1,0 +1,28 @@
+Visitor globe map sources
+
+Place names and coordinates
+The city names, search aliases and coordinates in gazetteer.js and its smaller common.js selection come from the GeoNames cities15000, countryInfo and admin1CodesASCII downloads. Cities are sorted and indexed for search. Historical and abandoned settlements are omitted. GeoNames data are licensed under Creative Commons Attribution 4.0.
+https://www.geonames.org/export/
+https://download.geonames.org/export/dump/
+https://creativecommons.org/licenses/by/4.0/
+
+Country and territory labels and label positions use the public domain Natural Earth 1:50m Admin 0 Countries dataset. Additional territory points come from Google Public Data's country table or the corresponding GeoNames record. A country pin gives a reference position for the country or territory.
+https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
+https://www.naturalearthdata.com/about/terms-of-use/
+https://developers.google.com/public-data/docs/canonical/countries_csv
+
+U.S. state positions use the internal point published by the U.S. Census Bureau in its 2025 National States Gazetteer.
+https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html
+
+Worldwide place searches use the Open-Meteo Geocoding API, powered by GeoNames. After you submit a search, the site can look up that place name. If the site's lookup is unavailable and the local place index has no exact match, the browser sends the submitted place name directly to Open-Meteo, without portfolio cookies or a referrer. Opening the globe and typing alone do not contact Open-Meteo. Online sister city and water body facts match the selected GeoNames ID to Wikidata. Wikidata structured data is available under CC0.
+https://open-meteo.com/en/docs/geocoding-api
+https://www.wikidata.org/wiki/Wikidata:Licensing
+
+World Heritage
+heritage.js adapts the UNESCO World Heritage List published by UNESCO in the UNESCO Datahub (dataset whc001) under Creative Commons Attribution-ShareAlike 4.0. This compact derivative contains site names, list IDs, inscription years, categories, countries and component coordinates. The coordinates have been rounded to four decimal places. heritage.js is available under that same license.
+https://data.unesco.org/explore/dataset/whc001/
+https://whc.unesco.org/en/list/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Distances
+Distances are straight along the Earth's surface using a mean Earth radius of 6,371.0088 km. The nearby heritage comparison uses the closest published component coordinate of the named site, measured from the place's GeoNames point. These are approximate distances between points. City pairs used in latitude comparisons are at least 2,500 km apart and within 1.5 degrees of latitude. The individual sources accompany each fact on the globe.
